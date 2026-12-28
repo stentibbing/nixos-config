@@ -6,7 +6,8 @@ vim.lsp.enable({
 	"svelte",
 	"cssls",
 	"ts_ls",
-	"lemminx"
+	"lemminx",
+	"nixd",
 })
 
 -- Drop lspconfig's c.doxygen/cpp.doxygen entries, which checkhealth reports as unknown

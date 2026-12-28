@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 {
   programs.zsh = {
     enable = true;
@@ -22,7 +22,8 @@
       vi = "nvim";
       y = "yazi";
       ai = "claude";
-	  rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config";
+      rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config";
+      check = "nix flake check ~/nixos-config";
     };
 
     initContent = ''

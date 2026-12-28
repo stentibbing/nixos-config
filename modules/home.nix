@@ -1,85 +1,90 @@
 { inputs, ... }:
 {
-	imports = [ inputs.home-manager.nixosModules.home-manager ];
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
 
-	home-manager.useGlobalPkgs = true;
-	home-manager.useUserPackages = true;
-	home-manager.backupFileExtension = "backup";
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+  home-manager.backupFileExtension = "backup";
 
-	home-manager.users.sten = { pkgs, ...}: {
-		home.packages = with pkgs; [ 
-			# fonts
-			nerd-fonts.iosevka 
-			# cli utilities
-			magic-wormhole 
-			ripgrep 
-			fd
-			tree-sitter
-			curl
-			wget
-			# secrets
-			bitwarden-cli
-			bitwarden-desktop
-			# compilers
-			gcc
-			go
-			#language servers
-			bash-language-server
-			clang-tools
-			gopls
-			lua-language-server
-			svelte-language-server
-			vscode-langservers-extracted
-			typescript-language-server
-			lemminx
-			# formatters
-			prettierd	
-			libxml2
-		];
+  home-manager.users.sten = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      # fonts
+      nerd-fonts.iosevka
+      # cli utilities
+      magic-wormhole
+      ripgrep
+      fd
+      tree-sitter
+      curl
+      wget
+      wl-clipboard
+      # secrets
+      bitwarden-cli
+      bitwarden-desktop
+      # compilers
+      gcc
+      go
+      #language servers
+      bash-language-server
+      clang-tools
+      gopls
+      lua-language-server
+      svelte-language-server
+      vscode-langservers-extracted
+      typescript-language-server
+      lemminx
+      nixd
+      # formatters
+      nixfmt
+      prettierd
+      libxml2
+    ];
 
-		imports = [
-			../home/zsh
-			../home/tmux
-			../home/alacritty
-			../home/neovim
-		];
-		
-		programs.starship = {
-			enable = true;
-			enableZshIntegration = true;
-		}; 
+    imports = [
+      ../home/zsh
+      ../home/tmux
+      ../home/alacritty
+      ../home/neovim
+    ];
 
-		programs.zoxide = {
-			enable = true;
-			enableZshIntegration = true;
-		};
+    programs.starship = {
+      enable = true;
+      enableZshIntegration = true;
+    };
 
-		programs.npm = {
-			enable = true;
-			package = pkgs.nodejs_22;
-		};
+    programs.zoxide = {
+      enable = true;
+      enableZshIntegration = true;
+    };
 
-		programs.git = {
-			enable = true;
-			settings.user = {
-				name = "Sten Tibbing";
-				email = "sten.tibbing@gmail.com";
-			};
-		};
+    programs.npm = {
+      enable = true;
+      package = pkgs.nodejs_22;
+    };
 
-		# Bitwarden desktop acts as the SSH agent (enable it in the app: Settings > SSH agent)
-		programs.ssh = {
-			enable = true;
-			enableDefaultConfig = false;
-			settings."Host *".IdentityAgent = "~/.bitwarden-ssh-agent.sock";
-		};
+    programs.git = {
+      enable = true;
+      settings.user = {
+        name = "Sten Tibbing";
+        email = "sten.tibbing@gmail.com";
+      };
+    };
 
-		programs.bat.enable = true;
-		programs.yazi.enable = true;
-		programs.claude-code.enable = true;
+    # Bitwarden desktop acts as the SSH agent (enable it in the app: Settings > SSH agent)
+    programs.ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+      # Private hosts live outside the repo (restored from a Bitwarden secure note)
+      includes = [ "~/.ssh/config.hosts" ];
+      settings."Host *".IdentityAgent = "~/.bitwarden-ssh-agent.sock";
+    };
 
-		fonts.fontconfig.enable = true;
+    programs.bat.enable = true;
+    programs.yazi.enable = true;
+    programs.claude-code.enable = true;
 
-		home.stateVersion = "26.11";
-	};
+    fonts.fontconfig.enable = true;
+
+    home.stateVersion = "26.11";
+  };
 }

@@ -16,6 +16,7 @@ end
 formatters_by_ft.xml = { "xmllint", "injected" }
 formatters_by_ft.xslt = { "xmllint", "injected" }
 formatters_by_ft.xsd = { "xmllint" }
+formatters_by_ft.nix = { "nixfmt" }
 
 require("conform").setup {
 	formatters_by_ft = formatters_by_ft,

@@ -1,8 +1,5 @@
-{ pkgs, ... }:
+{ ... }:
 {
-  # provides wl-copy for the copy bindings
-  home.packages = [ pkgs.wl-clipboard ];
-
   programs.tmux = {
     enable = true;
     terminal = "tmux-256color";
