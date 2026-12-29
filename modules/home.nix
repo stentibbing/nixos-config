@@ -21,6 +21,10 @@
       # secrets
       bitwarden-cli
       bitwarden-desktop
+      # media
+      vlc
+      # mail
+      thunderbird
       # compilers
       gcc
       go
