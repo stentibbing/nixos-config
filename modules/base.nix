@@ -22,12 +22,13 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       "claude-code"
+      "spotify"
     ];
 
   environment.systemPackages = with pkgs; [
     vim
     wget
-    git # flakes need git to read the config repo
+    git
   ];
 
   services.openssh.enable = true;

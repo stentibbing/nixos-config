@@ -1,5 +1,5 @@
 # Linux desktop: Plasma plus GUI apps (not for WSL)
-{ ... }:
+{ pkgs, ... }:
 
 {
   networking.networkmanager.enable = true;
@@ -12,7 +12,27 @@
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
+  # not using these KDE apps
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    elisa
+    kate
+    khelpcenter
+    konsole
+  ];
+
+  # don't want KDE mail, calendar etc.
+  programs.kde-pim.enable = false;
+
   programs.firefox.enable = true;
+  programs.firefox.nativeMessagingHosts.packages = [ pkgs.web-eid-app ];
+
+  # Estonian ID card
+  services.pcscd.enable = true;
+  environment.systemPackages = with pkgs; [
+    qdigidoc
+    web-eid-app
+    opensc
+  ];
 
   home-manager.users.sten = { pkgs, ... }: {
     imports = [ ../home/alacritty ];
@@ -23,6 +43,8 @@
       bitwarden-desktop
       vlc
       thunderbird
+      spotify
+      libreoffice-qt
     ];
 
     fonts.fontconfig.enable = true;

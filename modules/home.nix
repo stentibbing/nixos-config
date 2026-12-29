@@ -8,11 +8,10 @@
 
   home-manager.users.sten = { pkgs, ... }: {
     home.packages = with pkgs; [
-      # cli utilities
+      # utilities
       magic-wormhole
       ripgrep
       fd
-      tree-sitter
       curl
       wget
       # secrets
@@ -30,7 +29,8 @@
       typescript-language-server
       lemminx
       nixd
-      # formatters
+      # formattersp
+      tree-sitter
       nixfmt
       prettierd
       libxml2
@@ -68,14 +68,13 @@
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      # Private hosts live outside the repo (restored from a Bitwarden secure note)
+      # Private hosts live outside the repo
       includes = [ "~/.ssh/config.hosts" ];
     };
 
     programs.bat.enable = true;
     programs.yazi.enable = true;
     programs.claude-code.enable = true;
-
 
     home.stateVersion = "26.11";
   };
