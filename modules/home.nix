@@ -85,6 +85,13 @@
 
     fonts.fontconfig.enable = true;
 
+    # Disable the KDE splash screen shown between login and desktop
+    xdg.configFile."ksplashrc".text = ''
+      [KSplash]
+      Engine=none
+      Theme=None
+    '';
+
     home.stateVersion = "26.11";
   };
 }
