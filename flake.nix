@@ -23,7 +23,7 @@
         nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            ./modules/common.nix
+            ./modules/base.nix
             ./hosts/${hostName}
             { networking.hostName = hostName; }
           ];

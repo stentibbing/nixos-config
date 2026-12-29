@@ -3,6 +3,8 @@
   imports = [
     ./hardware-configuration.nix
     ./disk.nix
+    ../../modules/boot.nix
+    ../../modules/desktop.nix
     ../../modules/secureboot.nix
   ];
 
