@@ -18,6 +18,7 @@
     kate
     khelpcenter
     konsole
+    discover
   ];
 
   # don't want KDE mail, calendar etc.
