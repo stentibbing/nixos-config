@@ -14,6 +14,8 @@
       fd
       curl
       wget
+      jq
+      httpie
       # secrets
       bitwarden-cli
       # compilers
